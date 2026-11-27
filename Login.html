@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft | Secure Login</title>
+
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-grid"></div>
+
+    <main class="login-wrapper">
+
+        <section class="login-card">
+
+            <div class="brand-section">
+                <div class="logo-box">
+                    <img src="logo53.png" alt="CodeCraft Logo">
+                </div>
+
+                <h1>CodeCraft<span>.</span></h1>
+                <p class="tagline">Where Code Meets Creativity</p>
+            </div>
+
+            <div class="welcome-section">
+                <p class="welcome-label">PRIVATE WORKSPACE</p>
+                <h2>Welcome back</h2>
+                <p class="welcome-description">
+                    Sign in to manage your projects, track progress
+                    and keep your work organised.
+                </p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="username">Username</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            <span id="eyeIcon">Show</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    <span id="buttonText">Sign In</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+            <div class="security-note">
+                <span class="security-dot"></span>
+                <span>Authorised team members only</span>
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            <p>© 2026 CodeCraft. All rights reserved.</p>
+            <p>Built for better project management.</p>
+        </footer>
+
+    </main>
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>

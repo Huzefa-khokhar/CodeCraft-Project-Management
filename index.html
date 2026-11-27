@@ -1,0 +1,117 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft | Secure Login</title>
+ 
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+ 
+<body>
+ 
+    <main class="login-wrapper">
+ 
+        <aside class="brand-panel">
+            <div class="brand-top">
+                <div class="logo-box">
+                    <img src="logo53.png" alt="CodeCraft Logo">
+                </div>
+                <h1>CodeCraft<span>.</span></h1>
+                <p class="tagline">Where Code Meets Creativity</p>
+            </div>
+ 
+            <p class="panel-copy">Your projects, progress and records in one private workspace.</p>
+ 
+            <footer class="page-footer">
+                <p>© 2026 CodeCraft. All rights reserved.</p>
+                <p>Built for better project management.</p>
+            </footer>
+        </aside>
+ 
+        <section class="login-card">
+ 
+            <div class="welcome-section">
+                <p class="welcome-label">Private workspace</p>
+                <h2>Welcome back</h2>
+                <p class="welcome-description">
+                    Sign in to manage your projects, track progress
+                    and keep your work organised.
+                </p>
+            </div>
+ 
+            <form id="loginForm" novalidate>
+ 
+                <div class="input-group">
+                    <label for="username">Username</label>
+ 
+                    <div class="input-box">
+                        <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+ 
+                <div class="input-group">
+                    <label for="password">Password</label>
+ 
+                    <div class="input-box">
+                        <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+ 
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+ 
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            <span id="eyeIcon">Show</span>
+                        </button>
+                    </div>
+                </div>
+ 
+                <div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
+ 
+                <button type="submit" class="login-button" id="loginButton">
+                    <span id="buttonText">Sign In</span>
+                    <span class="button-arrow">→</span>
+                </button>
+ 
+            </form>
+ 
+            <details class="help-toggle">
+                <summary>Trouble signing in?</summary>
+                <p>Use the email and password your administrator gave you. If they still fail, ask your administrator to reset your access.</p>
+            </details>
+ 
+            <div class="security-note">
+                <span class="security-dot"></span>
+                <span>Authorised team members only</span>
+            </div>
+ 
+        </section>
+ 
+    </main>
+ 
+    <script type="module" src="login.js"></script>
+</body>
+</html>
+ 
+
