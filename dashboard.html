@@ -4,14 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D3B66">
     <title>CodeCraft | Project Dashboard</title>
+
     <link rel="stylesheet" href="dashboard.css">
+    
+<!-- CodeCraft Favicon & App Icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="Logo53.png">
+<link rel="icon" type="image/png" sizes="192x192" href="Logo53.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Logo53.png">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#0D3B66">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CodeCraft Manager">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
- 
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
         <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
@@ -26,14 +41,19 @@
         <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
         <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
     </defs>
 </svg>
- 
+
 <div class="app-layout" id="appLayout">
- 
+
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
+
         <div class="brand">
-            <img src="Logo53.png" alt="CodeCraft">
+            <img src="logo53.png" alt="CodeCraft">
             <div class="brand-text">
                 <h2>CodeCraft<span>.</span></h2>
                 <small>Project Workspace</small>
@@ -42,18 +62,48 @@
                 <svg class="ic"><use href="#i-panel"/></svg>
             </button>
         </div>
- 
+
         <div class="nav-label">Workspace</div>
+
         <nav class="navigation">
-            <a class="nav-link active" href="dashboard.html"><svg class="ic"><use href="#i-grid"/></svg><span class="t">Dashboard</span></a>
-            <a class="nav-link" href="#projects"><svg class="ic"><use href="#i-folder"/></svg><span class="t">Projects</span></a>
-            <a class="nav-link" href="#tasks"><svg class="ic"><use href="#i-check"/></svg><span class="t">Tasks</span></a>
-            <a class="nav-link" href="#clients"><svg class="ic"><use href="#i-users"/></svg><span class="t">Clients</span></a>
-            <a class="nav-link" href="#payments"><svg class="ic"><use href="#i-rupee"/></svg><span class="t">Payments</span></a>
-            <a class="nav-link" href="#reports"><svg class="ic"><use href="#i-chart"/></svg><span class="t">Reports</span></a>
+
+            <a class="nav-link active" href="dashboard.html">
+                <svg class="ic"><use href="#i-grid"/></svg>
+                <span class="t">Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="#projects">
+                <svg class="ic"><use href="#i-folder"/></svg>
+                <span class="t">Projects</span>
+            </a>
+
+            
+
         </nav>
- 
+
+        <div class="nav-label infrastructure-label">Infrastructure</div>
+
+        <nav class="navigation">
+
+            <a class="nav-link" href="#domains">
+                <svg class="ic"><use href="#i-globe"/></svg>
+                <span class="t">Domain Management</span>
+            </a>
+
+            <a class="nav-link" href="#hosting">
+                <svg class="ic"><use href="#i-server"/></svg>
+                <span class="t">Hosting Management</span>
+            </a>
+
+            <a class="nav-link" href="#renewals">
+                <svg class="ic"><use href="#i-bell"/></svg>
+                <span class="t">Renewal Notifications</span>
+            </a>
+
+        </nav>
+
         <div class="sidebar-bottom">
+
             <div class="workspace-card">
                 <div class="online-dot"></div>
                 <div class="t">
@@ -61,22 +111,29 @@
                     <small>Cloud workspace</small>
                 </div>
             </div>
- 
+
             <button id="logoutButton" class="logout-button">
-                <svg class="ic"><use href="#i-out"/></svg><span class="t">Sign Out</span>
+                <svg class="ic"><use href="#i-out"/></svg>
+                <span class="t">Sign Out</span>
             </button>
+
         </div>
     </aside>
+
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
- 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
- 
+
         <header class="topbar">
+
             <button class="menu-button" id="menuButton" type="button" aria-label="Open menu">☰</button>
+
             <div class="topbar-title">
                 <h1>Dashboard</h1>
                 <p>Welcome to your CodeCraft workspace.</p>
             </div>
+
             <div class="user-info">
                 <div class="user-avatar" id="userAvatar">C</div>
                 <div class="user-text">
@@ -84,10 +141,12 @@
                     <small id="userEmail">Loading...</small>
                 </div>
             </div>
+
         </header>
- 
+
         <section class="content">
- 
+
+            <!-- BUSINESS OVERVIEW -->
             <div class="page-heading">
                 <div>
                     <h2>Business overview</h2>
@@ -97,48 +156,93 @@
                         Live data synchronisation enabled
                     </div>
                 </div>
-                <button class="primary-button" id="openProjectModal">+ Add New Project</button>
+
+                <button class="primary-button" id="openProjectModal">
+                    + Add New Project
+                </button>
             </div>
- 
+
             <div class="dashboard-message" id="dashboardMessage" role="alert"></div>
- 
+
+            <!-- PROJECT STATS -->
             <div class="stats-grid">
+
                 <article class="stat-card c-blue">
-                    <div class="stat-top"><span>Total Projects</span><span class="stat-icon blue"><svg class="ic"><use href="#i-folder"/></svg></span></div>
+                    <div class="stat-top">
+                        <span>Total Projects</span>
+                        <span class="stat-icon blue">
+                            <svg class="ic"><use href="#i-folder"/></svg>
+                        </span>
+                    </div>
                     <h3 id="totalProjects">0</h3>
                     <small>All recorded projects</small>
                 </article>
+
                 <article class="stat-card c-orange">
-                    <div class="stat-top"><span>Ongoing Projects</span><span class="stat-icon orange"><svg class="ic"><use href="#i-clock"/></svg></span></div>
+                    <div class="stat-top">
+                        <span>Ongoing Projects</span>
+                        <span class="stat-icon orange">
+                            <svg class="ic"><use href="#i-clock"/></svg>
+                        </span>
+                    </div>
                     <h3 id="ongoingProjects">0</h3>
                     <small>Currently in progress</small>
                 </article>
+
                 <article class="stat-card c-green">
-                    <div class="stat-top"><span>Completed</span><span class="stat-icon green"><svg class="ic"><use href="#i-check"/></svg></span></div>
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">
+                            <svg class="ic"><use href="#i-check"/></svg>
+                        </span>
+                    </div>
                     <h3 id="completedProjects">0</h3>
                     <small>Successfully completed</small>
                 </article>
+
                 <article class="stat-card c-red">
-                    <div class="stat-top"><span>Pending</span><span class="stat-icon red"><svg class="ic"><use href="#i-alert"/></svg></span></div>
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon red">
+                            <svg class="ic"><use href="#i-alert"/></svg>
+                        </span>
+                    </div>
                     <h3 id="pendingProjects">0</h3>
                     <small>Not started yet</small>
                 </article>
+
             </div>
- 
+
+            <!-- FINANCIAL SUMMARY -->
             <details class="panel finance" open>
+
                 <summary>
                     <span>Financial summary</span>
                     <svg class="ic chev"><use href="#i-chev"/></svg>
                 </summary>
+
                 <div class="finance-grid">
-                    <article class="finance-card"><span>Total Project Value</span><h2 id="totalValue">₹0</h2></article>
-                    <article class="finance-card"><span>Amount Received</span><h2 id="receivedValue">₹0</h2></article>
-                    <article class="finance-card"><span>Amount Pending</span><h2 id="pendingValue">₹0</h2></article>
+                    <article class="finance-card">
+                        <span>Total Project Value</span>
+                        <h2 id="totalValue">₹0</h2>
+                    </article>
+
+                    <article class="finance-card">
+                        <span>Amount Received</span>
+                        <h2 id="receivedValue">₹0</h2>
+                    </article>
+
+                    <article class="finance-card">
+                        <span>Amount Pending</span>
+                        <h2 id="pendingValue">₹0</h2>
+                    </article>
                 </div>
+
             </details>
- 
+
+            <!-- PROJECTS -->
             <section class="panel projects-section" id="projects">
- 
+
                 <div class="section-heading">
                     <div>
                         <h2>All projects</h2>
@@ -146,20 +250,23 @@
                     </div>
                     <span class="live-label"><i></i>Live</span>
                 </div>
- 
+
                 <div class="project-toolbar">
+
                     <div class="search-box">
                         <svg class="ic"><use href="#i-search"/></svg>
                         <input type="search" id="projectSearch" placeholder="Search project or client...">
                     </div>
+
                     <select id="statusFilter">
                         <option value="All">All Status</option>
                         <option value="Pending">Pending</option>
                         <option value="Ongoing">Ongoing</option>
                         <option value="Completed">Completed</option>
                     </select>
+
                 </div>
- 
+
                 <div class="table-wrapper">
                     <table>
                         <thead>
@@ -172,42 +279,281 @@
                                 <th>Actions</th>
                             </tr>
                         </thead>
+
                         <tbody id="projectsTable">
-                            <tr><td colspan="6" class="empty-state">Loading projects...</td></tr>
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading projects...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
- 
+
                 <p id="projectCount" class="project-count"></p>
+
             </section>
- 
+
+            <!-- ================================= -->
+            <!-- DOMAIN MANAGEMENT -->
+            <!-- ================================= -->
+
+            <section class="panel projects-section infrastructure-section" id="domains">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Domain Management</h2>
+                        <p>Manage client domains, registrar details, costs and expiry dates.</p>
+                    </div>
+
+                    <button class="primary-button" id="addDomainButton" type="button">
+                        + Add Domain
+                    </button>
+                </div>
+
+                <div class="project-toolbar">
+
+                    <div class="search-box">
+                        <svg class="ic"><use href="#i-search"/></svg>
+                        <input type="search" id="domainSearch" placeholder="Search domain or client...">
+                    </div>
+
+                    <select id="domainStatusFilter">
+                        <option value="All">All Domains</option>
+                        <option value="Active">Active</option>
+                        <option value="Expiring">Expiring Soon</option>
+                        <option value="Expired">Expired</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Domain</th>
+                                <th>Client</th>
+                                <th>Registrar</th>
+                                <th>Renewal Cost</th>
+                                <th>Expiry Date</th>
+                                <th>Payment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="domainsTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">Domain records will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="domainCount" class="project-count">0 domains recorded</p>
+
+            </section>
+
+            <!-- ================================= -->
+            <!-- HOSTING MANAGEMENT -->
+            <!-- ================================= -->
+
+            <section class="panel projects-section infrastructure-section" id="hosting">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Hosting Management</h2>
+                        <p>Track hosting providers, plans, expenses and renewal dates separately.</p>
+                    </div>
+
+                    <button class="primary-button" id="addHostingButton" type="button">
+                        + Add Hosting
+                    </button>
+                </div>
+
+                <div class="project-toolbar">
+
+                    <div class="search-box">
+                        <svg class="ic"><use href="#i-search"/></svg>
+                        <input type="search" id="hostingSearch" placeholder="Search hosting or client...">
+                    </div>
+
+                    <select id="hostingStatusFilter">
+                        <option value="All">All Hosting</option>
+                        <option value="Active">Active</option>
+                        <option value="Expiring">Expiring Soon</option>
+                        <option value="Expired">Expired</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Website / Client</th>
+                                <th>Provider</th>
+                                <th>Hosting Plan</th>
+                                <th>Hosting Cost</th>
+                                <th>Expiry Date</th>
+                                <th>Payment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="hostingTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">Hosting records will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="hostingCount" class="project-count">0 hosting records</p>
+
+            </section>
+
+            <!-- ================================= -->
+            <!-- RENEWAL NOTIFICATIONS -->
+            <!-- ================================= -->
+
+            <section class="panel projects-section infrastructure-section" id="renewals">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Renewal Notifications</h2>
+                        <p>Monitor upcoming domain and hosting renewals in one place.</p>
+                    </div>
+
+                    <span class="live-label">
+                        <i></i>Renewal Centre
+                    </span>
+                </div>
+
+                <div class="stats-grid renewal-stats">
+
+                    <article class="stat-card c-blue">
+                        <div class="stat-top">
+                            <span>Upcoming Renewals</span>
+                            <span class="stat-icon blue">
+                                <svg class="ic"><use href="#i-clock"/></svg>
+                            </span>
+                        </div>
+                        <h3 id="upcomingRenewals">0</h3>
+                        <small>Renewals approaching</small>
+                    </article>
+
+                    <article class="stat-card c-red">
+                        <div class="stat-top">
+                            <span>Expired</span>
+                            <span class="stat-icon red">
+                                <svg class="ic"><use href="#i-alert"/></svg>
+                            </span>
+                        </div>
+                        <h3 id="expiredRenewals">0</h3>
+                        <small>Require attention</small>
+                    </article>
+
+                    <article class="stat-card c-orange">
+                        <div class="stat-top">
+                            <span>Payment Pending</span>
+                            <span class="stat-icon orange">
+                                <svg class="ic"><use href="#i-rupee"/></svg>
+                            </span>
+                        </div>
+                        <h3 id="renewalPaymentsPending">0</h3>
+                        <small>Awaiting payment</small>
+                    </article>
+
+                    <article class="stat-card c-green">
+                        <div class="stat-top">
+                            <span>Active Services</span>
+                            <span class="stat-icon green">
+                                <svg class="ic"><use href="#i-check"/></svg>
+                            </span>
+                        </div>
+                        <h3 id="activeServices">0</h3>
+                        <small>Domains and hosting</small>
+                    </article>
+
+                </div>
+
+                <div class="project-toolbar">
+
+                    <div class="search-box">
+                        <svg class="ic"><use href="#i-search"/></svg>
+                        <input type="search" id="renewalSearch" placeholder="Search service or client...">
+                    </div>
+
+                    <select id="renewalTypeFilter">
+                        <option value="All">All Services</option>
+                        <option value="Domain">Domains</option>
+                        <option value="Hosting">Hosting</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Type</th>
+                                <th>Client</th>
+                                <th>Renewal Cost</th>
+                                <th>Expiry Date</th>
+                                <th>Days Left</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="renewalsTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">Renewal notifications will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="renewalCount" class="project-count">0 renewal notifications</p>
+
+            </section>
+
         </section>
- 
+
         <footer>© 2026 CodeCraft · Where Code Meets Creativity</footer>
+
     </main>
 </div>
- 
-<!-- Add Project Modal -->
+
+<!-- ================================= -->
+<!-- ADD / EDIT PROJECT MODAL -->
+<!-- ================================= -->
+
 <div class="modal-overlay" id="projectModal">
+
     <div class="modal">
+
         <div class="modal-header">
             <div>
                 <h2>Add New Project</h2>
                 <p>Enter the project details below.</p>
             </div>
+
             <button class="close-button" id="closeProjectModal" type="button" aria-label="Close">×</button>
         </div>
- 
+
         <form id="projectForm">
+
             <div class="form-group">
                 <label for="projectName">Project Name *</label>
                 <input type="text" id="projectName" placeholder="e.g. Inventory Management System" required>
             </div>
+
             <div class="form-group">
                 <label for="clientName">Client Name *</label>
                 <input type="text" id="clientName" placeholder="Enter client name" required>
             </div>
+
             <div class="form-row">
+
                 <div class="form-group">
                     <label for="assignedTo">Assigned To *</label>
                     <select id="assignedTo" required>
@@ -217,6 +563,7 @@
                         <option value="Both">Both</option>
                     </select>
                 </div>
+
                 <div class="form-group">
                     <label for="projectStatus">Project Status *</label>
                     <select id="projectStatus" required>
@@ -225,65 +572,304 @@
                         <option value="Completed">Completed</option>
                     </select>
                 </div>
+
             </div>
+
             <div class="form-group">
                 <label for="technology">Technology</label>
                 <input type="text" id="technology" placeholder="e.g. HTML, CSS, JavaScript">
             </div>
+
             <div class="form-row">
+
                 <div class="form-group">
                     <label for="projectAmount">Project Amount (₹) *</label>
                     <input type="number" id="projectAmount" min="0" step="0.01" required>
                 </div>
+
                 <div class="form-group">
                     <label for="amountReceived">Received (₹)</label>
                     <input type="number" id="amountReceived" min="0" step="0.01" value="0">
                 </div>
+
             </div>
+
             <div class="form-group">
                 <label for="projectDeadline">Deadline</label>
                 <input type="date" id="projectDeadline">
             </div>
+
             <div class="form-group">
                 <label for="projectDescription">Project Description</label>
                 <textarea id="projectDescription" placeholder="Describe what this project is about..." rows="3"></textarea>
             </div>
+
             <div class="form-row">
+
                 <div class="form-group">
                     <label for="startDate">Start Date</label>
                     <input type="date" id="startDate">
                 </div>
+
                 <div class="form-group">
                     <label for="completionDate">Completion Date</label>
                     <input type="date" id="completionDate">
                 </div>
+
             </div>
+
             <div class="form-group">
                 <label for="projectProgress">Project Progress: <span id="progressValue">0%</span></label>
                 <input type="range" id="projectProgress" min="0" max="100" value="0">
             </div>
- 
+
             <div class="form-actions">
                 <button type="button" class="secondary-button" id="cancelProject">Cancel</button>
                 <button type="submit" class="primary-button" id="saveProject">Save Project</button>
             </div>
+
         </form>
     </div>
 </div>
- 
-<!-- Project Details Modal -->
+
+<!-- ================================= -->
+<!-- ADD / EDIT DOMAIN MODAL -->
+<!-- ================================= -->
+
+<div class="modal-overlay" id="domainModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="domainModalTitle">Add Domain</h2>
+                <p>Record domain registration and renewal details.</p>
+            </div>
+
+            <button class="close-button" id="closeDomainModal" type="button" aria-label="Close">×</button>
+        </div>
+
+        <form id="domainForm">
+
+            <div class="form-group">
+                <label for="domainName">Domain Name *</label>
+                <input type="text" id="domainName" placeholder="e.g. example.com" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="domainClient">Client Name *</label>
+                    <input type="text" id="domainClient" placeholder="Client name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="domainWebsite">Website Name</label>
+                    <input type="text" id="domainWebsite" placeholder="Website / project">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="domainProvider">Domain Registrar *</label>
+                <input type="text" id="domainProvider" placeholder="e.g. GoDaddy, Namecheap, Hostinger" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="domainPurchaseCost">Purchase Cost (₹) *</label>
+                    <input type="number" id="domainPurchaseCost" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="domainRenewalCost">Renewal Cost (₹) *</label>
+                    <input type="number" id="domainRenewalCost" min="0" step="0.01" required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="domainPurchaseDate">Purchase Date *</label>
+                    <input type="date" id="domainPurchaseDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="domainExpiryDate">Expiry / Renewal Date *</label>
+                    <input type="date" id="domainExpiryDate" required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="domainPaymentStatus">Payment Status *</label>
+                    <select id="domainPaymentStatus" required>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Partially Paid">Partially Paid</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="domainBillingCycle">Billing Cycle</label>
+                    <select id="domainBillingCycle">
+                        <option value="1 Year">1 Year</option>
+                        <option value="2 Years">2 Years</option>
+                        <option value="3 Years">3 Years</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="domainNotes">Notes</label>
+                <textarea id="domainNotes" rows="3" placeholder="Optional notes..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button" id="cancelDomain">Cancel</button>
+                <button type="submit" class="primary-button" id="saveDomain">Save Domain</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- ================================= -->
+<!-- ADD / EDIT HOSTING MODAL -->
+<!-- ================================= -->
+
+<div class="modal-overlay" id="hostingModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="hostingModalTitle">Add Hosting</h2>
+                <p>Record hosting subscription and renewal details.</p>
+            </div>
+
+            <button class="close-button" id="closeHostingModal" type="button" aria-label="Close">×</button>
+        </div>
+
+        <form id="hostingForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="hostingClient">Client Name *</label>
+                    <input type="text" id="hostingClient" placeholder="Client name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hostingWebsite">Website Name *</label>
+                    <input type="text" id="hostingWebsite" placeholder="Website / project" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="hostingWebsiteUrl">Website URL</label>
+                <input type="url" id="hostingWebsiteUrl" placeholder="https://example.com">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="hostingProvider">Hosting Provider *</label>
+                    <input type="text" id="hostingProvider" placeholder="e.g. Hostinger, Bluehost" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hostingPlan">Hosting Plan *</label>
+                    <input type="text" id="hostingPlan" placeholder="e.g. Business Hosting" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="hostingCost">Hosting Cost (₹) *</label>
+                <input type="number" id="hostingCost" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="hostingPurchaseDate">Purchase Date *</label>
+                    <input type="date" id="hostingPurchaseDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hostingExpiryDate">Expiry / Renewal Date *</label>
+                    <input type="date" id="hostingExpiryDate" required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="hostingBillingCycle">Billing Cycle *</label>
+                    <select id="hostingBillingCycle" required>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="6 Months">6 Months</option>
+                        <option value="Yearly">Yearly</option>
+                        <option value="2 Years">2 Years</option>
+                        <option value="3 Years">3 Years</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hostingPaymentStatus">Payment Status *</label>
+                    <select id="hostingPaymentStatus" required>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Partially Paid">Partially Paid</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="hostingNotes">Notes</label>
+                <textarea id="hostingNotes" rows="3" placeholder="Optional notes..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button" id="cancelHosting">Cancel</button>
+                <button type="submit" class="primary-button" id="saveHosting">Save Hosting</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- ================================= -->
+<!-- PROJECT DETAILS MODAL -->
+<!-- ================================= -->
+
 <div class="modal-overlay" id="detailsModal">
+
     <div class="modal-content details-modal">
- 
+
         <div class="modal-header">
             <div>
                 <h2>Project Details</h2>
                 <p>Complete project information</p>
             </div>
+
             <button type="button" class="close-modal" id="closeDetailsModal" aria-label="Close">&times;</button>
         </div>
- 
+
         <div class="details-body">
+
             <div class="details-heading">
                 <div>
                     <h3 id="detailName">Project Name</h3>
@@ -291,16 +877,19 @@
                 </div>
                 <span id="detailStatus" class="status">Pending</span>
             </div>
- 
+
             <div class="details-progress">
                 <div class="details-progress-heading">
                     <strong>Project Progress</strong>
                     <strong id="detailProgress">0%</strong>
                 </div>
-                <div class="progress-track"><div id="detailProgressBar" class="progress-fill"></div></div>
+                <div class="progress-track">
+                    <div id="detailProgressBar" class="progress-fill"></div>
+                </div>
             </div>
- 
+
             <div class="details-grid">
+
                 <div class="detail-item"><span>Assigned To</span><strong id="detailAssigned">-</strong></div>
                 <div class="detail-item"><span>Technologies</span><strong id="detailTechnology">-</strong></div>
                 <div class="detail-item"><span>Project Amount</span><strong id="detailAmount">₹0</strong></div>
@@ -309,28 +898,30 @@
                 <div class="detail-item"><span>Start Date</span><strong id="detailStartDate">-</strong></div>
                 <div class="detail-item"><span>Deadline</span><strong id="detailDeadline">-</strong></div>
                 <div class="detail-item"><span>Completion Date</span><strong id="detailCompletionDate">-</strong></div>
+
             </div>
- 
+
             <div class="detail-description">
                 <span>Project Description</span>
                 <p id="detailDescription">No description added.</p>
             </div>
+
         </div>
- 
     </div>
 </div>
- 
-<!-- UI only: desktop sidebar collapse and backdrop tap (no database code) -->
+
+<!-- UI: sidebar controls -->
 <script>
     document.getElementById("collapseButton").addEventListener("click", function () {
         document.getElementById("appLayout").classList.toggle("collapsed");
     });
+
     document.getElementById("sidebarBackdrop").addEventListener("click", function () {
         document.getElementById("menuButton").click();
     });
 </script>
- 
+
 <script type="module" src="dashboard.js"></script>
+
 </body>
 </html>
- 
